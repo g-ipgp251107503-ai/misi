@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FARHANA KHAIRUNNISA | Portfolio Digital Interaktif</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk, Syne, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Syne"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#05080F',
+              900: '#090D16',
+              800: '#111827',
+            },
+            cyanNeon: '#00F5D4',
+            amberGold: '#FBBF24',
+            ivory: '#F8FAFC',
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 5s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian-start: #090D16;
+      --bg-obsidian-end: #111827;
+      --accent-cyan: #00F5D4;
+      --accent-gold: #FBBF24;
+      --text-ivory: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #05080F;
+      color: var(--text-ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 245, 212, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(251, 191, 36, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #05080F 0%, #090D16 50%, #060911 100%);
+    }
+
+    /* Cyber Grid Overlay */
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Dark Obsidian Glassmorphism Panel */
+    .obsidian-glass {
+      background: linear-gradient(145deg, rgba(9, 13, 22, 0.82) 0%, rgba(17, 24, 39, 0.72) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 20px 50px -15px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .obsidian-glass:hover {
+      border-color: rgba(0, 245, 212, 0.35);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 245, 212, 0.12),
+        inset 0 1px 0 0 rgba(0, 245, 212, 0.25);
+    }
+
+    /* Equalizer Bars Animation */
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: var(--accent-cyan);
+      transition: height 0.2s ease, background-color 0.3s ease;
+    }
+
+    .audio-active .eq-bar:nth-child(1) { animation: eqBounce 0.75s ease-in-out infinite alternate; }
+    .audio-active .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.15s infinite alternate; }
+    .audio-active .eq-bar:nth-child(3) { animation: eqBounce 0.85s ease-in-out 0.3s infinite alternate; }
+    .audio-active .eq-bar:nth-child(4) { animation: eqBounce 0.65s ease-in-out 0.1s infinite alternate; }
+
+    .audio-muted .eq-bar {
+      height: 4px !important;
+      background: #64748B;
+      animation: none !important;
+    }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 16px; }
+    }
+
+    /* Blinking Colon for Clock */
+    .blink-colon {
+      animation: blinkColon 1s steps(2, start) infinite;
+    }
+    @keyframes blinkColon {
+      to { opacity: 0.25; }
+    }
+
+    /* Interactive Portrait Stage */
+    .portrait-stage-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 620px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      background: transparent;
+      border: 1px solid rgba(0, 245, 212, 0.22);
+      box-shadow: 0 25px 65px -12px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 245, 212, 0.1);
+    }
+
+    .portrait-stage-container canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Fallback Stage */
+    .fallback-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      transition: opacity 0.6s ease;
+    }
+    .fallback-stage.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05080F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00F5D4;
+    }
+  </style>
+</head>
+<body class="cyber-grid min-h-screen antialiased selection:bg-cyanNeon selection:text-obsidian-950">
+
+  <!-- Ambient Background Orbs -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cyanNeon/10 blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute top-1/2 -right-32 w-[28rem] h-[28rem] rounded-full bg-amberGold/10 blur-[140px] animate-pulse-slow"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 px-4 sm:px-6 lg:px-10 pt-4">
+    <nav class="max-w-7xl mx-auto obsidian-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Monogram -->
+      <a href="#top" class="interactive-sound flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon/20 to-amberGold/20 border border-cyanNeon/40 flex items-center justify-center font-display font-extrabold text-cyanNeon text-base tracking-wider group-hover:scale-105 transition-transform">
+          FK
+        </div>
+        <div class="hidden sm:block">
+          <p class="font-display font-bold text-sm tracking-wider text-ivory">FARHANA<span class="text-cyanNeon">.DEV</span></p>
+          <p class="text-[11px] font-mono text-slate-400">EDUP 6023 // PORTFOLIO</p>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex items-center gap-2">
+        <a href="#hero" class="interactive-sound px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide text-slate-300 hover:text-cyanNeon hover:bg-white/5 transition-all">UTAMA</a>
+        <a href="#biodata" class="interactive-sound px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide text-slate-300 hover:text-cyanNeon hover:bg-white/5 transition-all">PROFIL & BIODATA</a>
+        <a href="#pendidikan" class="interactive-sound px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide text-slate-300 hover:text-cyanNeon hover:bg-white/5 transition-all">PENDIDIKAN</a>
+      </div>
+
+      <!-- Synthetic Web Audio Control Button -->
+      <button id="audioToggleBtn" type="button" aria-label="Kawal Audio Sintetik"
+        class="audio-active flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-obsidian-950/80 border border-cyanNeon/30 hover:border-cyanNeon text-xs font-mono font-semibold tracking-wider text-cyanNeon shadow-lg transition-all active:scale-95">
+        <div class="flex items-end gap-0.5 h-4" aria-hidden="true">
+          <span class="eq-bar h-2"></span>
+          <span class="eq-bar h-3.5"></span>
+          <span class="eq-bar h-2.5"></span>
+          <span class="eq-bar h-4"></span>
+        </div>
+        <span id="audioStatusLabel">AUDIO ON</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-20 space-y-8">
+
+    <!-- HERO SECTION: Asymmetric Split-Stage -->
+    <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+
+      <!-- Left Column (7 Cols on Desktop): Identity, Course Code, Live GMT+8 Clock & Controls -->
+      <div class="lg:col-span-7 obsidian-glass rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden">
+        <!-- Decorative Top Accent Line -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanNeon via-amberGold to-transparent opacity-80"></div>
+
+        <div class="space-y-6">
+          <!-- Status & Course Badge Row -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-xs font-mono font-semibold">
+              <span class="w-2 h-2 rounded-full bg-cyanNeon animate-ping"></span>
+              PORTFOLIO DIGITAL INTERAKTIF
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amberGold/10 border border-amberGold/30 text-amberGold text-xs font-mono font-semibold">
+              EDUP 6023
+            </span>
+          </div>
+
+          <!-- Editorial Headline -->
+          <div class="space-y-3">
+            <p class="text-xs sm:text-sm font-mono uppercase tracking-[0.22em] text-cyanNeon">
+              TEKNOLOGI UNTUK PENGAJARAN DAN PEMBELAJARAN
+            </p>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl xl:text-[3.35rem] leading-[1.08] tracking-tight text-ivory">
+              FARHANA <br class="hidden sm:inline" />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanNeon via-ivory to-amberGold">
+                KHAIRUNNISA
+              </span>
+            </h1>
+            <p class="text-sm sm:text-base font-medium text-slate-300 tracking-wide">
+              BINTI RUSLAN &bull; <span class="text-amberGold font-semibold">19 TAHUN (2007)</span> &bull; MENTAKAB, PAHANG
+            </p>
+          </div>
+
+          <!-- Academic Info Box -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            <div class="interactive-sound rounded-2xl bg-obsidian-950/70 border border-white/10 p-4 hover:border-cyanNeon/40 transition-colors">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Unit / Ambilan</p>
+              <p class="text-sm font-bold text-ivory leading-snug">PISMP PENDIDIKAN ISLAM 1 / Ambilan 2026</p>
+            </div>
+            <div class="interactive-sound rounded-2xl bg-obsidian-950/70 border border-white/10 p-4 hover:border-amberGold/40 transition-colors">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Pensyarah Pembimbing</p>
+              <p class="text-sm font-bold text-amberGold leading-snug">TS. DR. IKMAL HISHAM BIN MAT IDERA</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar inside Hero Left: Real-time GMT+8 Clock & Interactive Controls -->
+        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <!-- Real-Time Kuala Lumpur GMT+8 Clock -->
+          <div class="flex items-center gap-3.5 bg-obsidian-950/80 border border-white/10 rounded-2xl px-4 py-3">
+            <div class="w-9 h-9 rounded-xl bg-cyanNeon/10 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="liveClockTime" class="font-mono font-bold text-lg sm:text-xl text-ivory tracking-wider">
+                  00<span class="blink-colon text-cyanNeon">:</span>00<span class="blink-colon text-cyanNeon">:</span>00
+                </span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyanNeon/15 text-cyanNeon font-bold">GMT+8</span>
+              </div>
+              <p id="liveClockDate" class="text-xs text-slate-400 font-medium">Memuatkan tarikh Malaysia...</p>
+            </div>
+          </div>
+
+          <!-- Aura Switch Action Button -->
+          <button id="auraSwitchBtn" type="button"
+            class="interactive-sound group relative inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyanNeon to-emerald-400 text-obsidian-950 font-bold text-xs sm:text-sm tracking-wide shadow-[0_0_25px_rgba(0,245,212,0.35)] hover:shadow-[0_0_35px_rgba(0,245,212,0.6)] transition-all active:scale-95">
+            <svg class="w-4 h-4 transition-transform duration-500 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>TUKAR AURA (<span id="auraIndexLabel">01</span>/02)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column (5 Cols on Desktop): 60FPS Interactive Portrait Canvas Stage -->
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <div id="portraitStage" class="portrait-stage-container group" role="button" tabindex="0" aria-label="Pentas Kanvas Potret Interaktif Farhana. Leret kursor untuk mendedahkan aura kedua atau klik untuk menukar mod.">
+
+          <!-- HTML/CSS Fallback Stage (Shown while images/canvas initialize) -->
+          <div id="fallbackStage" class="fallback-stage p-6 text-center">
+            <div class="w-16 h-16 rounded-2xl border-2 border-cyanNeon/50 border-t-cyanNeon animate-spin mb-4"></div>
+            <p class="font-display font-extrabold text-2xl tracking-wider text-ivory">FARHANA KHAIRUNNISA</p>
+            <p class="text-xs font-mono text-cyanNeon mt-1">MEMUATKAN PENTAS KANVAS 60FPS...</p>
+          </div>
+
+          <!-- 4 Stacked Canvases Required by Spec -->
+          <!-- Layer 1: Base Typography Behind Portrait -->
+          <canvas id="TextBaseCanvas" style="z-index: 2;"></canvas>
+          <!-- Layer 2: Reveal Typography Revealed by Liquid Trail -->
+          <canvas id="TextRevealCanvas" style="z-index: 3;"></canvas>
+          <!-- Layer 3: Composite Dual Portrait Layer -->
+          <canvas id="PortraitCanvas" style="z-index: 4;"></canvas>
+          <!-- Layer 4: Luminous Liquid Ribbon & Shockwave Glow -->
+          <canvas id="GlowCanvas" style="z-index: 5;"></canvas>
+
+          <!-- Top Floating HUD Pill on Portrait -->
+          <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
+            <span class="px-3 py-1 rounded-full bg-obsidian-950/75 backdrop-blur-md border border-white/15 text-[11px] font-mono text-cyanNeon">
+              AURA // <strong id="hudAuraMode">01 OBSIDIAN</strong>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-obsidian-950/75 backdrop-blur-md border border-amberGold/30 text-[11px] font-mono text-amberGold">
+              60 FPS LIVE
+            </span>
+          </div>
+
+          <!-- Bottom Interaction Hint -->
+          <div class="absolute bottom-4 left-4 right-4 z-10 pointer-events-none">
+            <div class="rounded-2xl bg-obsidian-950/80 backdrop-blur-md border border-white/10 px-4 py-2.5 flex items-center justify-between gap-2">
+              <p class="text-[11px] sm:text-xs text-slate-200 font-medium">
+                <span class="text-cyanNeon font-bold">Leret</span> pada potret untuk dedahan cecair &bull; <span class="text-amberGold font-bold">Klik</span> untuk gelombang aura
+              </p>
+              <span class="w-2 h-2 rounded-full bg-amberGold animate-pulse shrink-0"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MAIN CONTENT: Modular Masonry & Interactive Cards -->
+
+    <!-- Row 1: Horizontal Biodata Card -->
+    <section id="biodata" class="obsidian-glass rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-[0.2em] text-cyanNeon">01 // IDENTITI & PROFIL</span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-ivory mt-1">Biodata Peribadi & Akademik</h2>
+        </div>
+        <span class="self-start sm:self-auto px-3 py-1 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+          STATUS: AKTIF // 2026
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Item 1 -->
+        <div class="interactive-sound rounded-2xl bg-obsidian-950/65 border border-white/10 p-4 hover:border-cyanNeon/40 transition-all">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-cyanNeon mb-1.5">Nama Penuh</p>
+          <p class="font-bold text-sm sm:text-base text-ivory">FARHANA KHAIRUNNISA BINTI RUSLAN</p>
+          <p class="text-xs text-slate-400 mt-1">Panggilan: <span class="text-ivory font-semibold">FARHANA</span></p>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="interactive-sound rounded-2xl bg-obsidian-950/65 border border-white/10 p-4 hover:border-amberGold/40 transition-all">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-amberGold mb-1.5">Umur & Kelahiran</p>
+          <p class="font-bold text-sm sm:text-base text-ivory">19 TAHUN (2007)</p>
+          <p class="text-xs text-slate-400 mt-1">Generasi Pendidik Digital</p>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="interactive-sound rounded-2xl bg-obsidian-950/65 border border-white/10 p-4 hover:border-cyanNeon/40 transition-all">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-cyanNeon mb-1.5">Negeri / Bandar Asal</p>
+          <p class="font-bold text-sm sm:text-base text-ivory">MENTAKAB, PAHANG</p>
+          <p class="text-xs text-slate-400 mt-1">Darul Makmur, Malaysia</p>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="interactive-sound rounded-2xl bg-obsidian-950/65 border border-white/10 p-4 hover:border-amberGold/40 transition-all">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-amberGold mb-1.5">Kod & Nama Kursus</p>
+          <p class="font-bold text-sm sm:text-base text-ivory">EDUP 6023</p>
+          <p class="text-xs text-slate-300 mt-1 leading-snug">Teknologi Untuk Pengajaran Dan Pembelajaran</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Full-Width Vertical Education Timeline -->
+    <section id="pendidikan" class="obsidian-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-6 pb-4 border-b border-white/10">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-[0.2em] text-cyanNeon">02 // SEJARAH AKADEMIK</span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-ivory mt-1">Garis Masa Pendidikan</h2>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-cyanNeon/10 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Vertical Timeline Items -->
+        <div class="relative pl-7 space-y-6 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-cyanNeon before:via-amberGold before:to-slate-700">
+
+          <!-- Current Institution -->
+          <div class="edu-timeline-item relative rounded-2xl bg-obsidian-950/75 border border-cyanNeon/30 p-5 hover:border-cyanNeon transition-all">
+            <span class="absolute -left-[25px] top-6 w-4 h-4 rounded-full bg-cyanNeon ring-4 ring-cyanNeon/20"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-cyanNeon/15 text-cyanNeon">
+                PENGAJIAN TINGGI // SEMASA
+              </span>
+              <span class="text-xs font-mono text-slate-400">Ambilan 2026</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-ivory">PISMP PENDIDIKAN ISLAM 1</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Kursus Teras: <span class="text-cyanNeon font-semibold">EDUP 6023 - Teknologi Untuk Pengajaran dan Pembelajaran</span>
+            </p>
+            <p class="text-xs text-slate-400 mt-1">
+              Pensyarah Pembimbing: <span class="text-amberGold font-medium">Ts. Dr. Ikmal Hisham Bin Mat Idera</span>
+            </p>
+          </div>
+
+          <!-- Secondary Education -->
+          <div class="edu-timeline-item relative rounded-2xl bg-obsidian-950/75 border border-white/10 p-5 hover:border-amberGold/50 transition-all">
+            <span class="absolute -left-[25px] top-6 w-4 h-4 rounded-full bg-amberGold ring-4 ring-amberGold/20"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amberGold/15 text-amberGold">
+                PENDIDIKAN MENENGAH
+              </span>
+              <span class="text-xs font-mono text-slate-400">Pahang</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-ivory">SMA AL-MAHMUDI</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Sekolah Menengah Agama Al-Mahmudi — Pembentukan sahsiah kepimpinan, akademik bersepadu dan penguasaan ilmu tarbiah.
+            </p>
+          </div>
+
+          <!-- Primary Education -->
+          <div class="edu-timeline-item relative rounded-2xl bg-obsidian-950/75 border border-white/10 p-5 hover:border-cyanNeon/40 transition-all">
+            <span class="absolute -left-[25px] top-6 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-white/10"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300">
+                PENDIDIKAN RENDAH
+              </span>
+              <span class="text-xs font-mono text-slate-400">Mentakab</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-ivory">SEKOLAH MENTAKAB CHATIN</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Asas pendidikan awal, literasi digital permulaan, dan pembinaan disiplin diri di Mentakab, Pahang.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-10">
+    <div class="obsidian-glass rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <p>
+        &copy; 2026 <strong class="text-ivory">FARHANA KHAIRUNNISA BINTI RUSLAN</strong> &bull; PISMP Pendidikan Islam 1
+      </p>
+      <p class="font-mono text-cyanNeon/80">
+        EDUP 6023 &bull; Dibina dengan Web Audio & HTML5 Canvas 60FPS
+      </p>
+    </div>
+  </footer>
+
+  <!-- CORE INTERACTIVE ENGINE (Web Audio API + 60FPS Dual-Portrait Liquid Canvas + GMT+8 Clock + Confetti) -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================================================
+         1. SYNTHETIC WEB AUDIO ENGINE (AudioFX - Zero External MP3 Dependencies)
+         ========================================================================= */
+      class AudioFX {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.compressor = null;
+          this.enabled = true;
+          this.unlocked = false;
+          this.lastShimmerTime = 0;
+          this.lastPageFlipTime = 0;
+          // Maj9 / Pentatonic sparkling frequencies (Hz)
+          this.shimmerScale = [523.25, 587.33, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98];
+          this.shimmerIndex = 0;
+        }
+
+        initContext() {
+          if (this.ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+
+          this.ctx = new AudioCtx();
+
+          // DynamicsCompressor to keep layered synth & sub-bass clean without clipping
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.setValueAtTime(-16, this.ctx.currentTime);
+          this.compressor.knee.setValueAtTime(18, this.ctx.currentTime);
+          this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
+          this.compressor.attack.setValueAtTime(0.004, this.ctx.currentTime);
+          this.compressor.release.setValueAtTime(0.22, this.ctx.currentTime);
+
+          // Master BiquadFilter for warm crystalline clarity
+          this.masterFilter = this.ctx.createBiquadFilter();
+          this.masterFilter.type = "lowpass";
+          this.masterFilter.frequency.setValueAtTime(14000, this.ctx.currentTime);
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(this.enabled ? 0.85 : 0.0001, this.ctx.currentTime);
+
+          this.compressor.connect(this.masterFilter);
+          this.masterFilter.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+        }
+
+        unlock() {
+          this.initContext();
+          if (!this.ctx) return;
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          this.unlocked = true;
+        }
+
+        toggle() {
+          this.unlock();
+          this.enabled = !this.enabled;
+          if (this.ctx && this.masterGain) {
+            const now = this.ctx.currentTime;
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(this.enabled ? 0.85 : 0.0001, now, 0.03);
+          }
+          if (this.enabled) {
+            this.buttonTap();
+          }
+          return this.enabled;
+        }
+
+        canPlay() {
+          if (!this.enabled) return false;
+          if (!this.ctx) this.initContext();
+          if (!this.ctx) return false;
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx.state === "running";
+        }
+
+        // a) buttonTap(): Harmonic crystal dual-sine tap on hover/enter
+        buttonTap() {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+
+          const freqs = [1046.5, 1567.98]; // C6 + G6 crystalline fifth
+          freqs.forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now + idx * 0.015);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.02, now + 0.09);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(idx === 0 ? 0.07 : 0.045, now + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+            osc.connect(gain);
+            gain.connect(this.compressor);
+            osc.start(now + idx * 0.015);
+            osc.stop(now + 0.13);
+          });
+        }
+
+        // b) shimmer(speed): Gentle pentatonic/maj9 melodic pluck when swiping portrait
+        shimmer(speed = 10) {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+          if (now - this.lastShimmerTime < 0.065) return;
+          this.lastShimmerTime = now;
+
+          const clampedSpeed = Math.min(Math.max(speed, 1), 60);
+          const step = clampedSpeed > 25 ? 2 : 1;
+          this.shimmerIndex = (this.shimmerIndex + step) % this.shimmerScale.length;
+          const freq = this.shimmerScale[this.shimmerIndex];
+
+          const osc = this.ctx.createOscillator();
+          const overtone = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+
+          overtone.type = "sine";
+          overtone.frequency.setValueAtTime(freq * 2, now);
+
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(freq * 1.5, now);
+          filter.Q.setValueAtTime(2.2, now);
+
+          const vol = Math.min(0.035 + (clampedSpeed / 60) * 0.055, 0.09);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+
+          osc.connect(filter);
+          overtone.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.compressor);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + 0.36);
+          overtone.stop(now + 0.36);
+        }
+
+        // c) auraSurge(): Cinematic layered sound (Sub-bass drop + bandpass noise whoosh + synth chord + high crystal arpeggio)
+        auraSurge() {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+
+          // 1. Sub-bass drop
+          const subOsc = this.ctx.createOscillator();
+          const subGain = this.ctx.createGain();
+          subOsc.type = "sine";
+          subOsc.frequency.setValueAtTime(115, now);
+          subOsc.frequency.exponentialRampToValueAtTime(36, now + 0.55);
+
+          subGain.gain.setValueAtTime(0.0001, now);
+          subGain.gain.linearRampToValueAtTime(0.26, now + 0.03);
+          subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+          subOsc.connect(subGain);
+          subGain.connect(this.compressor);
+          subOsc.start(now);
+          subOsc.stop(now + 0.68);
+
+          // 2. Bandpass noise whoosh
+          const bufferSize = Math.floor(this.ctx.sampleRate * 0.55);
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = noiseBuffer;
+
+          const bpFilter = this.ctx.createBiquadFilter();
+          bpFilter.type = "bandpass";
+          bpFilter.frequency.setValueAtTime(280, now);
+          bpFilter.frequency.exponentialRampToValueAtTime(2600, now + 0.28);
+          bpFilter.frequency.exponentialRampToValueAtTime(600, now + 0.55);
+          bpFilter.Q.setValueAtTime(3.0, now);
+
+          const noiseGain = this.ctx.createGain();
+          noiseGain.gain.setValueAtTime(0.0001, now);
+          noiseGain.gain.linearRampToValueAtTime(0.14, now + 0.14);
+          noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+          noise.connect(bpFilter);
+          bpFilter.connect(noiseGain);
+          noiseGain.connect(this.compressor);
+          noise.start(now);
+          noise.stop(now + 0.56);
+
+          // 3. Warm Synth Pad Chord (Cmaj9)
+          const chordFreqs = [261.63, 329.63, 392.00, 493.88];
+          chordFreqs.forEach((f) => {
+            const osc = this.ctx.createOscillator();
+            const lp = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(f, now);
+
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(950, now);
+            lp.frequency.exponentialRampToValueAtTime(2200, now + 0.35);
+
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.045, now + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+
+            osc.connect(lp);
+            lp.connect(g);
+            g.connect(this.compressor);
+            osc.start(now);
+            osc.stop(now + 0.75);
+          });
+
+          // 4. High Crystal Arpeggio
+          const arpNotes = [1046.5, 1318.51, 1567.98, 1975.53];
+          arpNotes.forEach((f, i) => {
+            const t = now + 0.06 + i * 0.055;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, t);
+
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.06, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+
+            osc.connect(g);
+            g.connect(this.compressor);
+            osc.start(t);
+            osc.stop(t + 0.3);
+          });
+        }
+
+        // d) pageFlip(): Filtered white noise paper rustle on Education section hover
+        pageFlip() {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+          if (now - this.lastPageFlipTime < 0.25) return;
+          this.lastPageFlipTime = now;
+
+          const duration = 0.22;
+          const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const output = buffer.getChannelData(0);
+
+          for (let i = 0; i < bufferSize; i++) {
+            const env = Math.sin((i / bufferSize) * Math.PI);
+            output[i] = (Math.random() * 2 - 1) * env;
+          }
+
+          const src = this.ctx.createBufferSource();
+          src.buffer = buffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1600, now);
+          filter.frequency.exponentialRampToValueAtTime(3400, now + duration);
+          filter.Q.setValueAtTime(1.8, now);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.compressor);
+          src.start(now);
+          src.stop(now + duration + 0.02);
+        }
+
+        // e) celebrate(): Melodious victory arpeggio fanfare
+        celebrate() {
+          if (!this.canPlay()) return;
+          const now = this.ctx.currentTime;
+          // Bright Major Fanfare Notes (C5, E5, G5, B5, C6, E6, G6)
+          const notes = [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51, 1567.98];
+
+          notes.forEach((freq, idx) => {
+            const startTime = now + idx * 0.075;
+            const dur = idx === notes.length - 1 ? 0.75 : 0.35;
+
+            const osc1 = this.ctx.createOscillator();
+            const osc2 = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc1.type = "triangle";
+            osc1.frequency.setValueAtTime(freq, startTime);
+
+            osc2.type = "sine";
+            osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(0.11, startTime + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(this.compressor);
+
+            osc1.start(startTime);
+            osc2.start(startTime);
+            osc1.stop(startTime + dur + 0.02);
+            osc2.stop(startTime + dur + 0.02);
+          });
+        }
+      }
+
+      const audioFX = new AudioFX();
+
+      // Unlock Web Audio on first user interaction
+      ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+        window.addEventListener(evt, () => audioFX.unlock(), { passive: true });
+      });
+
+      // Audio Toggle Button in Top Nav
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const audioStatusLabel = document.getElementById("audioStatusLabel");
+      audioToggleBtn.addEventListener("click", () => {
+        const isOn = audioFX.toggle();
+        audioStatusLabel.textContent = isOn ? "AUDIO ON" : "MUTED";
+        audioToggleBtn.classList.toggle("audio-active", isOn);
+        audioToggleBtn.classList.toggle("audio-muted", !isOn);
+      });
+
+      // Bind buttonTap() on interactive buttons, nav links & cards
+      document.querySelectorAll(".interactive-sound").forEach((el) => {
+        el.addEventListener("pointerenter", () => audioFX.buttonTap());
+      });
+
+      // Bind pageFlip() on Education timeline cards
+      document.querySelectorAll(".edu-timeline-item").forEach((el) => {
+        el.addEventListener("pointerenter", () => audioFX.pageFlip());
+      });
+
+
+      /* =========================================================================
+         2. REAL-TIME MALAYSIA DIGITAL CLOCK (GMT+8 Asia/Kuala_Lumpur)
+         ========================================================================= */
+      const liveClockTime = document.getElementById("liveClockTime");
+      const liveClockDate = document.getElementById("liveClockDate");
+
+      const malayDays = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+      const malayMonths = [
+        "Januari", "Februari", "Mac", "April", "Mei", "Jun",
+        "Julai", "Ogos", "September", "Oktober", "November", "Disember"
+      ];
+
+      function updateMalaysiaClock() {
+        const now = new Date();
+
+        // Format time in Asia/Kuala_Lumpur using Intl.DateTimeFormat
+        const timeFormatter = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kuala_Lumpur",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+
+        const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kuala_Lumpur",
+          weekday: "short",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+
+        const timeParts = timeFormatter.formatToParts(now);
+        const hh = timeParts.find(p => p.type === "hour")?.value || "00";
+        const mm = timeParts.find(p => p.type === "minute")?.value || "00";
+        const ss = timeParts.find(p => p.type === "second")?.value || "00";
+
+        liveClockTime.innerHTML = `${hh}<span class="blink-colon text-cyanNeon">:</span>${mm}<span class="blink-colon text-cyanNeon">:</span>${ss}`;
+
+        // Parse KL Date parts for Malay localization
+        const klDateStr = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kuala_Lumpur" }));
+        const dayName = malayDays[klDateStr.getDay()];
+        const dayNum = String(klDateStr.getDate()).padStart(2, "0");
+        const monthName = malayMonths[klDateStr.getMonth()];
+        const yearNum = klDateStr.getFullYear();
+
+        liveClockDate.textContent = `${dayName}, ${dayNum} ${monthName} ${yearNum}`;
+      }
+
+      updateMalaysiaClock();
+      setInterval(updateMalaysiaClock, 1000);
+
+
+      /* =========================================================================
+         3. 60FPS INTERACTIVE DUAL-PORTRAIT LIQUID REVEAL CANVAS ENGINE
+         ========================================================================= */
+      const portraitStage = document.getElementById("portraitStage");
+      const fallbackStage = document.getElementById("fallbackStage");
+      const textBaseCanvas = document.getElementById("TextBaseCanvas");
+      const textRevealCanvas = document.getElementById("TextRevealCanvas");
+      const portraitCanvas = document.getElementById("PortraitCanvas");
+      const glowCanvas = document.getElementById("GlowCanvas");
+
+      const ctxTextBase = textBaseCanvas.getContext("2d");
+      const ctxTextReveal = textRevealCanvas.getContext("2d");
+      const ctxPortrait = portraitCanvas.getContext("2d");
+      const ctxGlow = glowCanvas.getContext("2d");
+
+      // Offscreen Buffers for Liquid Masking & Composite Reveal
+      const maskCanvas = document.createElement("canvas");
+      const ctxMask = maskCanvas.getContext("2d");
+
+      const revealBufferCanvas = document.createElement("canvas");
+      const ctxRevealBuffer = revealBufferCanvas.getContext("2d");
+
+      // Convert GitHub blob URLs to raw.githubusercontent.com URLs so canvas can load & composite them cleanly
+      const rawPortraitUrl1 = "https://raw.githubusercontent.com/smassrgb/SolatEDU-Adventure/main/photo_2026-11-29_10-15-54.jpg";
+      const rawPortraitUrl2 = "https://raw.githubusercontent.com/smassrgb/SolatEDU-Adventure/main/photo_2026-11-29_10-15-46.jpg";
+
+      const img1 = new Image();
+      const img2 = new Image();
+      img1.crossOrigin = "anonymous";
+      img2.crossOrigin = "anonymous";
+
+      let img1Loaded = false;
+      let img2Loaded = false;
+      let activeAura = 0; // 0 = Portrait 01 base, 1 = Portrait 02 base
+
+      // Generate stylized cyber-portrait fallback if network offline
+      function createFallbackPortraitCanvas(variant) {
+        const c = document.createElement("canvas");
+        c.width = 800;
+        c.height = 1000;
+        const g = c.getContext("2d");
+
+        // Transparent background with clean cyber silhouette
+        g.fillStyle = variant === 0 ? "rgba(0, 245, 212, 0.25)" : "rgba(251, 191, 36, 0.25)";
+        g.beginPath();
+        g.arc(400, 390, 135, 0, Math.PI * 2);
+        g.fill();
+        g.beginPath();
+        g.ellipse(400, 820, 260, 240, 0, Math.PI, 0, false);
+        g.fill();
+        return c;
+      }
+
+      const fallbackImg1 = createFallbackPortraitCanvas(0);
+      const fallbackImg2 = createFallbackPortraitCanvas(1);
+
+      // Process portrait image to strip solid/gradient studio background completely so subject is transparent
+      function removeImageBackground(sourceImg) {
+        const w = sourceImg.naturalWidth || sourceImg.width;
+        const h = sourceImg.naturalHeight || sourceImg.height;
+        if (!w || !h) return sourceImg;
+
+        const off = document.createElement("canvas");
+        off.width = w;
+        off.height = h;
+        const ctx = off.getContext("2d");
+        ctx.drawImage(sourceImg, 0, 0, w, h);
+
+        try {
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+
+          // Sample top, left, and right border pixels to build background color profile
+          const borderSamples = [];
+          const stepX = Math.max(1, Math.floor(w / 24));
+          const stepY = Math.max(1, Math.floor(h / 24));
+
+          for (let x = 0; x < w; x += stepX) {
+            borderSamples.push(x * 4); // top edge
+          }
+          for (let y = 0; y < Math.floor(h * 0.75); y += stepY) {
+            borderSamples.push((y * w) * 4); // left edge
+            borderSamples.push((y * w + (w - 1)) * 4); // right edge
+          }
+
+          let rBg = 0, gBg = 0, bBg = 0;
+          borderSamples.forEach(idx => {
+            rBg += data[idx];
+            gBg += data[idx + 1];
+            bBg += data[idx + 2];
+          });
+          rBg /= borderSamples.length;
+          gBg /= borderSamples.length;
+          bBg /= borderSamples.length;
+
+          // Adaptive flood-fill from top, left, and right edges (preserving subject silhouette)
+          const visited = new Uint8Array(w * h);
+          const stack = [];
+          const tolerance = 74;
+          const featherZone = 28;
+
+          for (let x = 0; x < w; x++) {
+            stack.push(x);
+          }
+          for (let y = 0; y < h; y++) {
+            stack.push(y * w, y * w + (w - 1));
+          }
+
+          while (stack.length > 0) {
+            const pos = stack.pop();
+            if (visited[pos]) continue;
+            visited[pos] = 1;
+
+            const idx = pos * 4;
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+
+            const dr = r - rBg;
+            const dg = g - gBg;
+            const db = b - bBg;
+            const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+
+            if (dist <= tolerance) {
+              data[idx + 3] = 0;
+              const x = pos % w;
+              const y = (pos / w) | 0;
+              if (x > 0 && !visited[pos - 1]) stack.push(pos - 1);
+              if (x < w - 1 && !visited[pos + 1]) stack.push(pos + 1);
+              if (y > 0 && !visited[pos - w]) stack.push(pos - w);
+              if (y < h - 1 && !visited[pos + w]) stack.push(pos + w);
+            } else if (dist <= tolerance + featherZone) {
+              const alphaFactor = (dist - tolerance) / featherZone;
+              data[idx + 3] = Math.min(data[idx + 3], Math.round(255 * Math.pow(alphaFactor, 1.3)));
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          return off;
+        } catch (e) {
+          return sourceImg;
+        }
+      }
+
+      let processedImg1 = null;
+      let processedImg2 = null;
+
+      function checkImagesReady() {
+        if (img1Loaded || img2Loaded) {
+          fallbackStage.classList.add("is-hidden");
+        }
+      }
+
+      img1.onload = () => {
+        processedImg1 = removeImageBackground(img1);
+        img1Loaded = true;
+        checkImagesReady();
+      };
+      img1.onerror = () => { img1Loaded = true; checkImagesReady(); };
+      img2.onload = () => {
+        processedImg2 = removeImageBackground(img2);
+        img2Loaded = true;
+        checkImagesReady();
+      };
+      img2.onerror = () => { img2Loaded = true; checkImagesReady(); };
+
+      img1.src = rawPortraitUrl1;
+      img2.src = rawPortraitUrl2;
+
+      // Trail points for smooth quadraticCurveTo liquid ribbon
+      const trailPoints = [];
+      const maxTrailAge = 950; // milliseconds
+      let lastPointer = null;
+
+      // Shockwave state when clicking portrait or "Tukar Aura" button
+      const wave = {
+        active: false,
+        x: 0,
+        y: 0,
+        radius: 0,
+        maxRadius: 0,
+        targetAura: 1
+      };
+
+      let stageWidth = 0;
+      let stageHeight = 0;
+      let dpr = 1;
+
+      function resizeCanvases() {
+        const rect = portraitStage.getBoundingClientRect();
+        stageWidth = Math.max(1, Math.floor(rect.width));
+        stageHeight = Math.max(1, Math.floor(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        [textBaseCanvas, textRevealCanvas, portraitCanvas, glowCanvas, maskCanvas, revealBufferCanvas].forEach((c) => {
+          c.width = Math.floor(stageWidth * dpr);
+          c.height = Math.floor(stageHeight * dpr);
+          const ctx = c.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+      }
+
+      window.addEventListener("resize", resizeCanvases);
+      resizeCanvases();
+
+      // Auto-Fit Giant Typography behind subject with vibrant gradient fill & glowing rim
+      function drawAutoFitTypography(ctx, themeMode, isRevealLayer = false) {
+        ctx.clearRect(0, 0, stageWidth, stageHeight);
+
+        const lines = ["FARHANA", "KHAIRUNNISA", "RUSLAN"];
+        const horizontalPadding = stageWidth * 0.05;
+        const maxAllowedWidth = stageWidth - horizontalPadding * 2;
+        const startY = stageHeight * 0.19;
+        const lineSpacing = stageHeight * 0.165;
+
+        lines.forEach((word, index) => {
+          let fontSize = Math.floor(stageWidth * 0.27);
+          ctx.font = `800 ${fontSize}px "Syne", sans-serif`;
+          let measured = ctx.measureText(word).width;
+
+          while (measured > maxAllowedWidth && fontSize > 16) {
+            fontSize -= 2;
+            ctx.font = `800 ${fontSize}px "Syne", sans-serif`;
+            measured = ctx.measureText(word).width;
+          }
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const yPos = startY + index * lineSpacing;
+
+          // Vibrant horizontal gradient for high visual pop behind transparent portrait
+          const textGrad = ctx.createLinearGradient(stageWidth * 0.1, yPos, stageWidth * 0.9, yPos);
+          if (themeMode === 0) {
+            // Electric Cyan -> Ivory -> Neon Mint
+            textGrad.addColorStop(0, isRevealLayer ? "#00F5D4" : "rgba(0, 245, 212, 0.88)");
+            textGrad.addColorStop(0.5, isRevealLayer ? "#FFFFFF" : "rgba(248, 250, 252, 0.92)");
+            textGrad.addColorStop(1, isRevealLayer ? "#38BDF8" : "rgba(56, 189, 248, 0.88)");
+          } else {
+            // Amber Gold -> Warm Ivory -> Coral Gold
+            textGrad.addColorStop(0, isRevealLayer ? "#FBBF24" : "rgba(251, 191, 36, 0.92)");
+            textGrad.addColorStop(0.5, isRevealLayer ? "#FEF3C7" : "rgba(254, 243, 199, 0.95)");
+            textGrad.addColorStop(1, isRevealLayer ? "#F59E0B" : "rgba(245, 158, 11, 0.92)");
+          }
+
+          ctx.save();
+          ctx.shadowColor = themeMode === 0 ? "rgba(0, 245, 212, 0.65)" : "rgba(251, 191, 36, 0.65)";
+          ctx.shadowBlur = isRevealLayer ? 26 : 18;
+
+          if (index === 1) {
+            // Solid glowing gradient fill for middle name KHAIRUNNISA
+            ctx.fillStyle = textGrad;
+            ctx.fillText(word, stageWidth / 2, yPos);
+          } else {
+            // Bold translucent fill + bright neon stroke for FARHANA & RUSLAN
+            ctx.fillStyle = themeMode === 0 ? "rgba(0, 245, 212, 0.24)" : "rgba(251, 191, 36, 0.26)";
+            ctx.fillText(word, stageWidth / 2, yPos);
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = textGrad;
+            ctx.strokeText(word, stageWidth / 2, yPos);
+          }
+          ctx.restore();
+        });
+      }
+
+      // Helper: Draw image with object-fit: cover and slight top-bias for portraits
+      function drawImageCover(ctx, source, w, h) {
+        const srcW = source.naturalWidth || source.width || 800;
+        const srcH = source.naturalHeight || source.height || 1000;
+        const scale = Math.max(w / srcW, h / srcH);
+        const drawW = srcW * scale;
+        const drawH = srcH * scale;
+        const offsetX = (w - drawW) / 2;
+        const offsetY = (h - drawH) * 0.22; // Keep face nicely framed
+        ctx.drawImage(source, offsetX, offsetY, drawW, drawH);
+      }
+
+      function updateHUDLabels() {
+        const auraIndexLabel = document.getElementById("auraIndexLabel");
+        const hudAuraMode = document.getElementById("hudAuraMode");
+        if (activeAura === 0) {
+          auraIndexLabel.textContent = "01";
+          hudAuraMode.textContent = "01 OBSIDIAN CYAN";
+        } else {
+          auraIndexLabel.textContent = "02";
+          hudAuraMode.textContent = "02 SOLAR GOLD";
+        }
+      }
+
+      function triggerAuraWave(originX, originY) {
+        audioFX.auraSurge();
+        wave.active = true;
+        wave.x = originX ?? stageWidth / 2;
+        wave.y = originY ?? stageHeight / 2;
+        wave.radius = 8;
+        wave.maxRadius = Math.hypot(stageWidth, stageHeight) * 1.15;
+        wave.targetAura = activeAura === 0 ? 1 : 0;
+      }
+
+      // Pointer & Touch Events on Portrait Stage
+      function handleStageMove(clientX, clientY) {
+        const rect = portraitStage.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const now = performance.now();
+
+        let speed = 12;
+        if (lastPointer) {
+          const dx = x - lastPointer.x;
+          const dy = y - lastPointer.y;
+          speed = Math.hypot(dx, dy);
+        }
+        lastPointer = { x, y };
+
+        trailPoints.push({ x, y, time: now });
+        if (trailPoints.length > 42) {
+          trailPoints.shift();
+        }
+
+        audioFX.shimmer(speed);
+      }
+
+      portraitStage.addEventListener("pointermove", (e) => {
+        handleStageMove(e.clientX, e.clientY);
+      });
+
+      portraitStage.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+          handleStageMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      portraitStage.addEventListener("pointerleave", () => {
+        lastPointer = null;
+      });
+
+      portraitStage.addEventListener("click", (e) => {
+        const rect = portraitStage.getBoundingClientRect();
+        triggerAuraWave(e.clientX - rect.left, e.clientY - rect.top);
+      });
+
+      portraitStage.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerAuraWave(stageWidth / 2, stageHeight / 2);
+        }
+      });
+
+      document.getElementById("auraSwitchBtn").addEventListener("click", () => {
+        triggerAuraWave(stageWidth / 2, stageHeight / 2);
+      });
+
+      // Main 60FPS Render Loop
+      function renderPortraitLoop(now) {
+        // Prune expired trail points
+        while (trailPoints.length > 0 && now - trailPoints[0].time > maxTrailAge) {
+          trailPoints.shift();
+        }
+
+        const primarySource = processedImg1 || ((img1.complete && img1.naturalWidth > 0) ? img1 : fallbackImg1);
+        const secondarySource = processedImg2 || ((img2.complete && img2.naturalWidth > 0) ? img2 : fallbackImg2);
+
+        const baseImg = activeAura === 0 ? primarySource : secondarySource;
+        const revealImg = activeAura === 0 ? secondarySource : primarySource;
+
+        // 1. Draw Base Typography (Layer 1) - Vibrant & high-contrast behind transparent portrait
+        drawAutoFitTypography(ctxTextBase, activeAura, false);
+
+        // 2. Build Liquid Ribbon + Expanding Shockwave Mask on offscreen maskCanvas
+        ctxMask.clearRect(0, 0, stageWidth, stageHeight);
+        ctxMask.lineCap = "round";
+        ctxMask.lineJoin = "round";
+
+        if (trailPoints.length > 1) {
+          for (let i = 1; i < trailPoints.length; i++) {
+            const p0 = trailPoints[i - 1];
+            const p1 = trailPoints[i];
+            const ageRatio = 1 - (now - p1.time) / maxTrailAge;
+            if (ageRatio <= 0) continue;
+
+            const midX = (p0.x + p1.x) / 2;
+            const midY = (p0.y + p1.y) / 2;
+
+            ctxMask.beginPath();
+            ctxMask.moveTo(p0.x, p0.y);
+            ctxMask.quadraticCurveTo(p0.x, p0.y, midX, midY);
+            ctxMask.strokeStyle = `rgba(255, 255, 255, ${ageRatio})`;
+            ctxMask.lineWidth = Math.max(12, 92 * ageRatio);
+            ctxMask.shadowColor = "#FFFFFF";
+            ctxMask.shadowBlur = 24;
+            ctxMask.stroke();
+          }
+        }
+
+        // Expanding Shockwave Circle on Mask
+        if (wave.active) {
+          wave.radius += (wave.maxRadius - wave.radius) * 0.11 + 8;
+          ctxMask.beginPath();
+          ctxMask.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
+          ctxMask.fillStyle = "#FFFFFF";
+          ctxMask.shadowColor = "#FFFFFF";
+          ctxMask.shadowBlur = 30;
+          ctxMask.fill();
+
+          if (wave.radius >= wave.maxRadius * 0.96) {
+            wave.active = false;
+            activeAura = wave.targetAura;
+            trailPoints.length = 0;
+            updateHUDLabels();
+          }
+        }
+        ctxMask.shadowBlur = 0;
+
+        // 3. Draw Reveal Typography (Layer 2) masked with destination-in
+        const revealTheme = activeAura === 0 ? 1 : 0;
+        drawAutoFitTypography(ctxTextReveal, revealTheme, true);
+        ctxTextReveal.globalCompositeOperation = "destination-in";
+        ctxTextReveal.drawImage(maskCanvas, 0, 0, stageWidth, stageHeight);
+        ctxTextReveal.globalCompositeOperation = "source-over";
+
+        // 4. Composite Portraits (Layer 3) using revealBufferCanvas + destination-in & destination-out
+        ctxRevealBuffer.clearRect(0, 0, stageWidth, stageHeight);
+        drawImageCover(ctxRevealBuffer, revealImg, stageWidth, stageHeight);
+        ctxRevealBuffer.globalCompositeOperation = "destination-in";
+        ctxRevealBuffer.drawImage(maskCanvas, 0, 0, stageWidth, stageHeight);
+        ctxRevealBuffer.globalCompositeOperation = "source-over";
+
+        ctxPortrait.clearRect(0, 0, stageWidth, stageHeight);
+        drawImageCover(ctxPortrait, baseImg, stageWidth, stageHeight);
+
+        // Cut out masked region cleanly so revealed portrait shines through without muddy blending
+        ctxPortrait.globalCompositeOperation = "destination-out";
+        ctxPortrait.drawImage(maskCanvas, 0, 0, stageWidth, stageHeight);
+        ctxPortrait.globalCompositeOperation = "source-over";
+
+        // Draw the revealed portrait buffer into the cutout
+        ctxPortrait.drawImage(revealBufferCanvas, 0, 0, stageWidth, stageHeight);
+
+        // 5. Luminous Glow Canvas (Layer 4): Neon Cyan / Amber Rim along liquid trail & shockwave
+        ctxGlow.clearRect(0, 0, stageWidth, stageHeight);
+        const glowColor = activeAura === 0 ? "#00F5D4" : "#FBBF24";
+
+        if (trailPoints.length > 1) {
+          for (let i = 1; i < trailPoints.length; i++) {
+            const p0 = trailPoints[i - 1];
+            const p1 = trailPoints[i];
+            const ageRatio = 1 - (now - p1.time) / maxTrailAge;
+            if (ageRatio <= 0) continue;
+
+            ctxGlow.beginPath();
+            ctxGlow.moveTo(p0.x, p0.y);
+            ctxGlow.lineTo(p1.x, p1.y);
+            ctxGlow.strokeStyle = glowColor;
+            ctxGlow.globalAlpha = ageRatio * 0.45;
+            ctxGlow.lineWidth = Math.max(2, 14 * ageRatio);
+            ctxGlow.lineCap = "round";
+            ctxGlow.shadowColor = glowColor;
+            ctxGlow.shadowBlur = 18;
+            ctxGlow.stroke();
+          }
+          ctxGlow.globalAlpha = 1;
+          ctxGlow.shadowBlur = 0;
+        }
+
+        if (wave.active) {
+          ctxGlow.beginPath();
+          ctxGlow.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
+          ctxGlow.strokeStyle = glowColor;
+          ctxGlow.lineWidth = 4;
+          ctxGlow.shadowColor = glowColor;
+          ctxGlow.shadowBlur = 24;
+          ctxGlow.stroke();
+          ctxGlow.shadowBlur = 0;
+        }
+
+        requestAnimationFrame(renderPortraitLoop);
+      }
+
+      requestAnimationFrame(renderPortraitLoop);
+    })();
+  </script>
+</body>
+</html>
